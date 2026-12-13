@@ -229,7 +229,8 @@ body,
 }
 
 /* --- Experience cards --- */
-.experience-card {
+.experience-card,
+.project-card {
   background: var(--md-code-bg-color);
   border-radius: 16px;
   padding: 1.8rem 2rem;
@@ -237,16 +238,19 @@ body,
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.experience-card:hover {
+.experience-card:hover,
+.project-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
-[data-md-color-scheme="slate"] .experience-card:hover {
+[data-md-color-scheme="slate"] .experience-card:hover,
+[data-md-color-scheme="slate"] .project-card:hover {
   box-shadow: 0 4px 20px rgba(255, 255, 255, 0.04);
 }
 
-.experience-card h3 {
+.experience-card h3,
+.project-card h3 {
   margin-top: 0 !important;
   margin-bottom: 0.2em;
   font-size: 1.15rem;
@@ -258,14 +262,55 @@ body,
   margin-bottom: 1em;
 }
 
-.experience-card ul {
+.experience-card ul,
+.project-card ul {
   margin-bottom: 0;
 }
 
-.experience-card li {
+.experience-card li,
+.project-card li {
   margin-bottom: 0.5em;
   font-size: 0.95rem;
   color: var(--md-default-fg-color--light);
+}
+
+/* --- Project cards (share the experience-card look) --- */
+.project-card .project-meta {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.88rem;
+  margin-bottom: 1em;
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.project-card .skills-container {
+  margin-top: 0.8rem;
+}
+
+/* Pills share the card's background colour, so invert them inside a card */
+.project-card .skill-pill {
+  background: var(--md-default-bg-color);
+}
+
+.project-links {
+  margin-top: 1rem;
+}
+
+/* Markdown wraps the links in a <p>, so the flex row goes on that */
+.project-card .project-links p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.project-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* --- Education cards --- */
@@ -432,6 +477,7 @@ html {
   }
 
   .experience-card,
+  .project-card,
   .education-card {
     padding: 1.2rem 1.4rem;
   }
